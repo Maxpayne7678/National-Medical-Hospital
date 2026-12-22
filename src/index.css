@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --color-teal-clinical: #0F5C63;
+  --color-teal-deep: #0B464C;
+  --color-teal-soft: #E8F3F3;
+  --color-surface-alt: #F4F8F8;
+  --color-border-hairline: #DCE6E6;
+  --color-ink: #0F2429;
+  --color-ink-muted: #4B6368;
+  --color-emergency: #B42318;
+  --color-emergency-deep: #8F1B12;
+  --color-emergency-soft: #FEF3F2;
+
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --background: #FFFFFF;
+  --surface-alt: #F4F8F8;
+  --border: #DCE6E6;
+  --foreground: #0F2429;
+  --muted-foreground: #4B6368;
+  --primary: #0F5C63;
+  --primary-hover: #0B464C;
+  --primary-soft: #E8F3F3;
+  --emergency: #B42318;
+  --emergency-hover: #8F1B12;
+  --emergency-soft: #FEF3F2;
+  --container-max: 1200px;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Elementor Section Guide overlay mode when toggled inside the Handoff Spec Drawer */
+.elementor-guide-active [data-elementor-section] {
+  position: relative;
+  outline: 1.5px dashed rgba(15, 92, 99, 0.55);
+  outline-offset: -1.5px;
+}
+
+.elementor-guide-active [data-elementor-section]::before {
+  content: attr(data-elementor-section);
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 30;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  color: #FFFFFF;
+  background-color: #0F5C63;
+  padding: 5px 8px;
+  border-radius: 3px;
+  pointer-events: none;
+  letter-spacing: 0.01em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

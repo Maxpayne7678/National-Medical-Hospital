@@ -1,0 +1,6 @@
+{
+  "name": "National Hospital Jammu",
+  "description": "Clean medical-grade single-page prototype for National Hospital, Karan Bagh, Airport Road, Jammu — designed for WordPress Elementor Pro handoff.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
