@@ -26,13 +26,13 @@ interface FooterProps {
 
 const QUICK_LINKS = [
   { label: 'Home', href: '#top' },
-  { label: 'About National Hospital', href: '#top', plannedPage: true },
+  { label: 'About National Hospital', href: '#about' },
   { label: 'Clinical Departments', href: '#departments' },
+  { label: 'How Your Visit Works', href: '#patient-journey' },
   { label: 'Specialists & OPD Roster', href: '#doctors' },
   { label: 'Patient Reviews', href: '#reviews' },
   { label: 'Book Appointment', href: '#book-appointment' },
-  { label: '24x7 Emergency Care', href: '#contact' },
-  { label: 'Careers & Updates', href: '#contact', plannedPage: true },
+  { label: 'Emergency Helpline', href: '#contact' },
 ];
 
 export default function Footer({
@@ -131,30 +131,16 @@ export default function Footer({
             <ul className="space-y-2 text-sm">
               {QUICK_LINKS.map((link) => (
                 <li key={link.label}>
-                  {link.plannedPage ? (
-                    <button
-                      type="button"
-                      onClick={() => onPlannedPageClick(link.label)}
-                      className="group inline-flex items-center gap-1.5 text-left text-[#D7E4E7] hover:text-white transition-colors cursor-pointer"
-                    >
-                      <ChevronRight
-                        className="h-3.5 w-3.5 shrink-0 text-[#5BB6BE] transition-transform group-hover:translate-x-0.5"
-                        aria-hidden="true"
-                      />
-                      <span>{link.label}</span>
-                    </button>
-                  ) : (
-                    <a
-                      href={link.href}
-                      className="group inline-flex items-center gap-1.5 text-[#D7E4E7] hover:text-white transition-colors"
-                    >
-                      <ChevronRight
-                        className="h-3.5 w-3.5 shrink-0 text-[#5BB6BE] transition-transform group-hover:translate-x-0.5"
-                        aria-hidden="true"
-                      />
-                      <span>{link.label}</span>
-                    </a>
-                  )}
+                  <a
+                    href={link.href}
+                    className="group inline-flex items-center gap-1.5 text-[#D7E4E7] hover:text-white transition-colors"
+                  >
+                    <ChevronRight
+                      className="h-3.5 w-3.5 shrink-0 text-[#5BB6BE] transition-transform group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                    <span>{link.label}</span>
+                  </a>
                 </li>
               ))}
               <li>
@@ -297,7 +283,7 @@ export default function Footer({
         {/* Bottom Legal & Prototype Bar */}
         <div className="mt-8 border-t border-white/15 pt-6 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs text-[#A5BCC1]">
           <p>
-            © {new Date().getFullYear()} National Hospital, Jammu. All rights reserved. Design prototype for client review.
+            © {new Date().getFullYear()} National Hospital Jammu. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {['Privacy Policy', 'Terms of Service', 'Patient Rights', 'Sitemap'].map(

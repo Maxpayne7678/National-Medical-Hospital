@@ -42,11 +42,13 @@ export type SpecialtyFilter =
 
 export interface Testimonial {
   id: string;
+  headline: string;
   quote: string;
   patientName: string;
   department: string;
   visitContext: string;
   timeframe: string;
+  avatar: string;
 }
 
 export interface ElementorSectionSpec {
@@ -94,6 +96,7 @@ export const HOSPITAL_INFO = {
   osmEmbedUrl:
     'https://www.openstreetmap.org/export/embed.html?bbox=74.8220%2C32.6680%2C74.8470%2C32.6845&layer=mapnik&marker=32.6762%2C74.8345',
   heroImage: '/src/assets/images/hero_hospital_exterior_1797975564528.jpg',
+  aboutImage: '/src/assets/images/about_hospital_reception_1797986060885.jpg',
   icuImage: '/src/assets/images/facility_icu_suite_1797975564602.jpg',
   diagnosticsImage: '/src/assets/images/facility_diagnostics_care_1797975561972.jpg',
 };
@@ -392,8 +395,10 @@ export const SPECIALISTS: Specialist[] = [
     experience: '10+ years experience',
     opdSchedule: 'Mon–Sat · 9:30 AM – 1:30 PM',
     languages: 'English, Hindi, Kashmiri',
+    image: '/src/assets/images/doc_pediatrician_female_1797985339050.jpg',
+    imagePosition: 'object-[50%_16%]',
     initials: 'MK',
-    featured: false,
+    featured: true,
     bio: 'Child health, immunization counseling, and newborn follow-up care. Sample profile for layout demonstration.',
   },
   {
@@ -407,8 +412,10 @@ export const SPECIALISTS: Specialist[] = [
     experience: '11+ years experience',
     opdSchedule: 'Mon, Wed, Fri · 11:00 AM – 4:00 PM',
     languages: 'English, Hindi, Dogri',
+    image: '/src/assets/images/doc_ent_male_1797985340071.jpg',
+    imagePosition: 'object-[50%_15%]',
     initials: 'SG',
-    featured: false,
+    featured: true,
     bio: 'Sinus, ear microscopy, allergy, and throat consultations. Sample profile for layout demonstration.',
   },
   {
@@ -422,8 +429,10 @@ export const SPECIALISTS: Specialist[] = [
     experience: '12+ years experience',
     opdSchedule: 'Mon–Sat · 10:00 AM – 2:00 PM · 5:00 PM – 7:00 PM',
     languages: 'English, Hindi, Dogri, Punjabi',
+    image: '/src/assets/images/doc_internal_med_male_1797985340103.jpg',
+    imagePosition: 'object-[50%_15%]',
     initials: 'AS',
-    featured: false,
+    featured: true,
     bio: 'Chronic disease management, fever clinic, and dialysis unit supervision. Sample profile for layout demonstration.',
   },
 ];
@@ -431,30 +440,58 @@ export const SPECIALISTS: Specialist[] = [
 export const TESTIMONIALS: Testimonial[] = [
   {
     id: 'rev-1',
+    headline: 'Stabilized within minutes when we needed help',
     quote:
-      'We brought my father straight from Satwari late at night after a severe fall. The emergency team stabilized him within minutes, kept us informed clearly at every step, and arranged the fracture review the very next morning.',
+      'We brought my father straight from Satwari late at night after a severe fall. The emergency team kept us informed clearly at every step and arranged his fracture review the very next morning.',
     patientName: 'Suresh Dogra',
     department: 'Emergency & Orthopedics',
     visitContext: 'Sample review — replace with verified Google Review',
     timeframe: 'Karan Bagh, Jammu',
+    avatar: '/src/assets/images/patient_suresh_portrait_1797986059609.jpg',
   },
   {
     id: 'rev-2',
+    headline: 'Calm, reassuring maternity care from day one',
     quote:
-      'From routine checkups and ultrasound scans to delivery day, the maternity nurses and doctor stayed calm and reassuring. Being right on Airport Road made it easy for our family to visit without traffic stress.',
-    patientName: 'Priya & Rohit Choudhary',
+      'From routine checkups and ultrasound scans to delivery day, the maternity nurses and doctors stayed warm and attentive. Being right on Airport Road made it easy for our family to visit.',
+    patientName: 'Priya Choudhary',
     department: 'Obstetrics & Gynecology',
     visitContext: 'Sample review — replace with verified Google Review',
     timeframe: 'Gadigarh, Jammu',
+    avatar: '/src/assets/images/patient_priya_portrait_1797986060702.jpg',
   },
   {
     id: 'rev-3',
+    headline: 'Clean wards and honest communication',
     quote:
-      'Clean wards, responsive ICU nursing, and honest communication about recovery timelines. We did not have to run outside for blood tests or medicines because diagnostics and pharmacy were right on the ground floor.',
+      'Responsive ICU nursing and clear updates about recovery timelines. We did not have to run outside for blood tests or medicines because diagnostics and pharmacy were right on the ground floor.',
     patientName: 'Harpreet Kaur',
     department: 'ICU & Diagnostics',
     visitContext: 'Sample review — replace with verified Google Review',
     timeframe: 'R.S. Pura Road, Jammu',
+    avatar: '/src/assets/images/patient_harpreet_portrait_1797986059634.jpg',
+  },
+  {
+    id: 'rev-4',
+    headline: 'Fast pediatric attention without the stress',
+    quote:
+      'Our son had a high fever late in the evening. The duty doctor checked him patiently, explained every medicine carefully, and the follow-up consultation put our whole family at ease.',
+    patientName: 'Vikram Jamwal',
+    department: 'Pediatrics & OPD',
+    visitContext: 'Sample review — replace with verified Google Review',
+    timeframe: 'Satwari, Jammu',
+    avatar: '/src/assets/images/patient_vikram_portrait_1797986060525.jpg',
+  },
+  {
+    id: 'rev-5',
+    headline: 'Everything under one roof for elderly parents',
+    quote:
+      'My mother visits for regular checkups and lab panels. Having caring staff, elevator access across floors, and on-site diagnostics makes every hospital visit smooth and dignified.',
+    patientName: 'Sunita Mahajan',
+    department: 'General Medicine',
+    visitContext: 'Sample review — replace with verified Google Review',
+    timeframe: 'Model Town, Jammu',
+    avatar: '/src/assets/images/patient_sunita_portrait_1797986061994.jpg',
   },
 ];
 
@@ -590,26 +627,26 @@ export const MEGA_MENU_ITEMS: MegaMenuItem[] = [
       {
         heading: 'Our Hospital',
         links: [
-          { label: 'About National Hospital', description: 'Overview, mission & care standards', href: '#top', plannedPage: true },
-          { label: 'History & Milestones', description: 'Serving Jammu & Airport Road corridor', href: '#top', plannedPage: true },
-          { label: 'Vision, Mission & Ethics', description: 'Patient-first clinical transparency', href: '#top', plannedPage: true },
-          { label: 'Leadership & Management', description: 'Medical directors & administration', href: '#doctors', plannedPage: true },
+          { label: 'About National Hospital', description: 'Our story & care values', href: '#about' },
+          { label: 'How a Visit Works', description: '5-step patient journey', href: '#patient-journey' },
+          { label: 'Patient Reviews', description: 'Stories from local families', href: '#reviews' },
+          { label: 'Our Specialists', description: 'Meet our medical team', href: '#doctors' },
         ],
       },
       {
-        heading: 'Trust & Careers',
+        heading: 'Location & Contact',
         links: [
-          { label: 'Quality & Safety Standards', description: 'Infection control & triage protocols', href: '#reviews', plannedPage: true },
-          { label: 'Hospital Infrastructure', description: 'Multi-story campus & parking overview', href: '#departments', plannedPage: true },
-          { label: 'Careers & Nursing Jobs', description: 'Join our clinical & support teams', href: '#contact', plannedPage: true },
-          { label: 'Media & Health Updates', description: 'Hospital announcements & camps', href: '#reviews', plannedPage: true },
+          { label: 'Airport Road Campus', description: '800 m from Jammu Airport', href: '#footer-map' },
+          { label: '24×7 Emergency Desk', description: 'Direct helpline & intake', href: '#contact' },
+          { label: 'Request Appointment', description: 'Online OPD slot request', href: '#book-appointment' },
+          { label: 'Explore All Wings', description: 'Browse departments visually', href: '#departments' },
         ],
       },
     ],
     featuredCard: {
       kicker: 'Karan Bagh, Airport Road',
-      title: 'Serving Jammu Families Round the Clock',
-      summary: 'Accessible directly off Satwari–R.S. Pura National Highway near St. Peter’s School with parking & ambulance intake.',
+      title: 'Care for Jammu Families, Day & Night',
+      summary: 'Easy access off Satwari–R.S. Pura Road near St. Peter’s School with parking and ambulance bay.',
       ctaLabel: 'Get Directions',
       href: '#footer-map',
     },
@@ -621,34 +658,34 @@ export const MEGA_MENU_ITEMS: MegaMenuItem[] = [
       {
         heading: 'Critical & Surgical Care',
         links: [
-          { label: '24x7 Emergency & Trauma', description: 'Rapid triage & ambulance bay', href: '#departments', departmentId: 'emergency-icu' },
-          { label: 'Intensive Care Unit (ICU)', description: 'Multi-parameter monitored beds', href: '#departments', departmentId: 'emergency-icu' },
-          { label: 'Orthopedics & Spine', description: 'Fractures, joints & pain clinic', href: '#departments', departmentId: 'orthopedics' },
-          { label: 'Obstetrics & Gynecology', description: 'Maternity & women’s procedures', href: '#departments', departmentId: 'gynecology' },
+          { label: 'Emergency & Trauma', description: 'Rapid triage & ambulance bay', href: '#departments', departmentId: 'emergency-icu' },
+          { label: 'Intensive Care Unit (ICU)', description: 'Continuously monitored beds', href: '#departments', departmentId: 'emergency-icu' },
+          { label: 'Orthopedics & Spine', description: 'Fractures, joints & spine care', href: '#departments', departmentId: 'orthopedics' },
+          { label: 'Obstetrics & Gynecology', description: 'Maternity & women’s health', href: '#departments', departmentId: 'gynecology' },
         ],
       },
       {
         heading: 'Outpatient Specialties',
         links: [
-          { label: 'Pediatrics & Child Health', description: 'Immunizations & acute care', href: '#departments', departmentId: 'pediatrics' },
-          { label: 'ENT (Ear, Nose & Throat)', description: 'Sinus, ear & throat diagnostics', href: '#departments', departmentId: 'ent' },
-          { label: 'General & Internal Medicine', description: 'Chronic & seasonal adult care', href: '#departments', departmentId: 'general-medicine' },
-          { label: 'Nephrology & Dialysis', description: 'Scheduled hemodialysis unit', href: '#departments', departmentId: 'nephrology-dialysis' },
+          { label: 'Pediatrics & Child Care', description: 'Babies, children & vaccines', href: '#departments', departmentId: 'pediatrics' },
+          { label: 'ENT (Ear, Nose & Throat)', description: 'Sinus, ear & throat care', href: '#departments', departmentId: 'ent' },
+          { label: 'General Medicine', description: 'Fever, diabetes & BP care', href: '#departments', departmentId: 'general-medicine' },
+          { label: 'Nephrology & Dialysis', description: 'Kidney care & dialysis bays', href: '#departments', departmentId: 'nephrology-dialysis' },
         ],
       },
       {
         heading: 'Diagnostics & Recovery',
         links: [
-          { label: 'Ultrasonography & Lab', description: 'In-house scans & pathology', href: '#departments', departmentId: 'diagnostics' },
+          { label: 'Ultrasound & Lab', description: 'In-house scans & blood tests', href: '#departments', departmentId: 'diagnostics' },
           { label: 'Physiotherapy & Rehab', description: 'Mobility & post-op recovery', href: '#departments', departmentId: 'physiotherapy' },
-          { label: '24x7 In-House Pharmacy', description: 'Emergency & OPD dispensing', href: '#departments', departmentId: 'pharmacy-support' },
+          { label: 'In-House Pharmacy', description: 'Emergency & OPD medicines', href: '#departments', departmentId: 'pharmacy-support' },
         ],
       },
     ],
     featuredCard: {
-      kicker: 'Immediate Triage',
-      title: '24×7 Emergency & Trauma Bay',
-      summary: 'Direct ground-floor intake for accidents, acute pain, breathing distress, and critical care stabilization.',
+      kicker: 'Immediate Care',
+      title: 'Emergency & Trauma Bay',
+      summary: 'Direct ground-floor entry for accidents, sudden pain, breathing distress, and critical stabilization.',
       ctaLabel: 'Call +91 94192 49455',
       href: HOSPITAL_INFO.primaryPhoneHref,
       isEmergency: true,
@@ -659,60 +696,41 @@ export const MEGA_MENU_ITEMS: MegaMenuItem[] = [
     label: 'Patient Care',
     columns: [
       {
-        heading: 'Before You Visit',
+        heading: 'Plan Your Visit',
         links: [
-          { label: 'Book OPD Appointment', description: 'Online consultation request', href: '#book-appointment' },
-          { label: 'Find a Specialist', description: 'Filter doctors & schedules', href: '#doctors' },
-          { label: 'OPD Timings & Schedule', description: 'Morning & evening slots', href: '#doctors', plannedPage: true },
-          { label: 'Ambulance & Emergency Guide', description: 'What to carry during intake', href: '#contact', plannedPage: true },
+          { label: 'Book OPD Appointment', description: 'Choose your preferred slot', href: '#book-appointment' },
+          { label: 'How Your Visit Works', description: 'Check-in to recovery guide', href: '#patient-journey' },
+          { label: 'Find a Specialist', description: 'Browse doctors & timings', href: '#doctors' },
+          { label: 'Emergency Helpline', description: 'Call directly anytime', href: '#contact' },
         ],
       },
       {
-        heading: 'Patient Support',
+        heading: 'Support & Guidance',
         links: [
-          { label: 'Inpatient Admission Guide', description: 'Wards, private rooms & check-in', href: '#departments', plannedPage: true },
-          { label: 'Health Checkup Packages', description: 'Preventive screening panels', href: '#departments', plannedPage: true },
-          { label: 'Insurance & TPA Desk', description: 'Billing & claim guidance', href: '#book-appointment', plannedPage: true },
-          { label: 'Patient Rights & Feedback', description: 'Privacy, care charter & reviews', href: '#reviews', plannedPage: true },
+          { label: 'Inside Our Care Spaces', description: 'Photos of clinical wings', href: '#departments' },
+          { label: 'Diagnostics & Pharmacy', description: 'Lab, scans & medicines', href: '#departments', departmentId: 'diagnostics' },
+          { label: 'What Patients Say', description: 'Local family experiences', href: '#reviews' },
+          { label: 'Directions & Map', description: 'Find us near the airport', href: '#footer-map' },
         ],
       },
     ],
     featuredCard: {
       kicker: 'Skip the Wait',
       title: 'Request an OPD Slot Online',
-      summary: 'Choose your department and preferred time window. Our reception desk confirms every request by phone.',
+      summary: 'Pick your department and preferred time window. Our reception desk calls to confirm.',
       ctaLabel: 'Book Appointment',
       href: '#book-appointment',
     },
   },
   {
-    id: 'facilities',
-    label: 'Facilities',
-    columns: [
-      {
-        heading: 'Clinical Infrastructure',
-        links: [
-          { label: 'Advanced ICU Suite', description: 'Continuous bedside monitoring', href: '#departments', departmentId: 'emergency-icu' },
-          { label: 'Operation Theatres', description: 'Orthopedic & maternity surgical suites', href: '#departments', plannedPage: true },
-          { label: 'Dialysis Bays', description: 'Dedicated renal care unit', href: '#departments', departmentId: 'nephrology-dialysis' },
-          { label: 'Ultrasound & Pathology Lab', description: 'Same-day diagnostic reporting', href: '#departments', departmentId: 'diagnostics' },
-        ],
-      },
-      {
-        heading: 'Campus & Resources',
-        links: [
-          { label: 'Hospital Photo Gallery', description: 'Tour wards, ICU & reception', href: '#departments', plannedPage: true },
-          { label: 'Physiotherapy Studio', description: 'Rehab & electrotherapy', href: '#departments', departmentId: 'physiotherapy' },
-          { label: 'Parking & Visitor Lounge', description: 'Easy Airport Road access', href: '#footer-map', plannedPage: true },
-          { label: 'FAQs & Visitor Rules', description: 'Visiting hours & attendee guidelines', href: '#reviews', plannedPage: true },
-        ],
-      },
-    ],
-  },
-  {
     id: 'doctors',
     label: 'Doctors',
     href: '#doctors',
+  },
+  {
+    id: 'reviews',
+    label: 'Reviews',
+    href: '#reviews',
   },
   {
     id: 'contact',

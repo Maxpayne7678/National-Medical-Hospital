@@ -1,9 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Activity,
   ArrowRight,
   Building2,
-  Check,
   Clock,
   HeartPulse,
   Layers,
@@ -16,15 +15,10 @@ import {
   X,
 } from 'lucide-react';
 import {
-  DEPARTMENTS,
   Department,
   HERO_HIGHLIGHTS,
   HERO_TRUST_STRIP,
   HOSPITAL_INFO,
-  SPECIALISTS,
-  SPECIALTY_FILTERS,
-  SpecialtyFilter,
-  TESTIMONIALS,
 } from './data/hospitalData';
 import Navbar from './components/Navbar';
 import ResilientImage from './components/ResilientImage';
@@ -33,6 +27,12 @@ import BookingSection from './components/BookingSection';
 import ElementorSpecDrawer from './components/ElementorSpecDrawer';
 import Footer from './components/Footer';
 import FloatingActions from './components/FloatingActions';
+import DepartmentsShowcaseAlt from './components/DepartmentsShowcaseAlt';
+import DoctorsCarousel from './components/DoctorsCarousel';
+import AboutSection from './components/AboutSection';
+import TestimonialsCarousel from './components/TestimonialsCarousel';
+import PatientJourneySection from './components/PatientJourneySection';
+import Reveal from './components/Reveal';
 
 function renderHighlightIcon(icon: (typeof HERO_HIGHLIGHTS)[number]['icon']) {
   switch (icon) {
@@ -67,33 +67,11 @@ function renderTrustIcon(icon: (typeof HERO_TRUST_STRIP)[number]['icon']) {
 export default function App() {
   const [selectedDepartmentDrawer, setSelectedDepartmentDrawer] =
     useState<Department | null>(null);
-  const [activeSpecialty, setActiveSpecialty] = useState<SpecialtyFilter>('All');
   const [bookingDepartment, setBookingDepartment] = useState<string>('');
   const [bookingDoctor, setBookingDoctor] = useState<string>('');
   const [isSpecOpen, setIsSpecOpen] = useState(false);
   const [showElementorGuides, setShowElementorGuides] = useState(false);
   const [plannedPageToast, setPlannedPageToast] = useState<string | null>(null);
-
-  const emergencyIcuDept = DEPARTMENTS[0];
-  const orthopedicsDept = DEPARTMENTS[1];
-  const gynecologyDept = DEPARTMENTS[2];
-  const diagnosticsDept = DEPARTMENTS[3];
-  const secondaryDepartments = DEPARTMENTS.slice(4);
-
-  const filteredSpecialists = useMemo(() => {
-    if (activeSpecialty === 'All') return SPECIALISTS;
-    return SPECIALISTS.filter((doc) => doc.specialtyGroup === activeSpecialty);
-  }, [activeSpecialty]);
-
-  const featuredFiltered = useMemo(
-    () => filteredSpecialists.filter((doc) => doc.featured),
-    [filteredSpecialists]
-  );
-
-  const rosterFiltered = useMemo(
-    () => filteredSpecialists.filter((doc) => !doc.featured),
-    [filteredSpecialists]
-  );
 
   useEffect(() => {
     if (!plannedPageToast) return;
@@ -179,7 +157,7 @@ export default function App() {
                     aria-hidden="true"
                   />
                   <p className="text-xs font-semibold tracking-[0.08em] text-[#0F5C63] uppercase">
-                    Welcome to National Hospital Jammu
+                    National Medical Hospital
                   </p>
                 </div>
 
@@ -253,7 +231,7 @@ export default function App() {
               </div>
             </div>
 
-            {/* Elementor-Friendly Curved Shape Divider behind overlapping trust strip */}
+            {/* Restored Curved Wave Shape Divider behind overlapping trust strip */}
             <div
               aria-hidden="true"
               className="hidden lg:block pointer-events-none absolute inset-x-0 bottom-0 h-14 overflow-hidden"
@@ -280,17 +258,17 @@ export default function App() {
 
           {/* Overlapping 6-Column Verified Hospital Strip */}
           <div className="relative z-20 mx-auto max-w-[1200px] px-4 sm:px-6 -mt-6 lg:-mt-10 pb-8 lg:pb-12">
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 rounded-xl border border-[#DCE6E6] bg-white shadow-sm divide-y md:divide-y-0 md:divide-x divide-[#DCE6E6] overflow-hidden">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-px rounded-xl border border-[#DCE6E6] bg-[#DCE6E6] shadow-clinical-md overflow-hidden">
               {HERO_TRUST_STRIP.map((item) => (
                 <div
                   key={item.label}
-                  className="flex items-center gap-3 px-4 py-4 sm:px-5"
+                  className="flex items-center gap-2.5 sm:gap-3 bg-white px-3.5 py-3.5 sm:px-5 sm:py-4"
                 >
                   <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E8F3F3]">
                     {renderTrustIcon(item.icon)}
                   </span>
                   <div className="min-w-0">
-                    <p className="font-display text-[15px] font-bold text-[#0F2429] leading-tight tabular-nums truncate">
+                    <p className="font-display text-sm sm:text-[15px] font-bold text-[#0F2429] leading-tight tabular-nums truncate">
                       {item.value}
                     </p>
                     <p className="text-[11px] text-[#4B6368] leading-snug mt-0.5 truncate">
@@ -303,413 +281,29 @@ export default function App() {
           </div>
         </section>
 
-        {/* SECTION 02: Departments & Facilities Bento Grid */}
-        <section
-          id="departments"
-          data-elementor-section="02 · Departments Bento Grid · Boxed 1200px · #F4F8F8"
-          className="w-full bg-[#F4F8F8] py-20 lg:py-24 scroll-mt-[62px]"
-        >
-          <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-              <div className="max-w-2xl">
-                <p className="text-xs font-medium text-[#0F5C63]">
-                  Clinical Departments &amp; Units
-                </p>
-                <h2 className="mt-2 font-display text-3xl sm:text-[36px] font-bold tracking-tight text-[#0F2429] text-balance leading-[1.15]">
-                  Focused Multi-Specialty Care Under One Roof
-                </h2>
-              </div>
-              <p className="max-w-sm text-sm leading-relaxed text-[#4B6368]">
-                Select any department to inspect clinical services, floor availability, and book directly into that unit.
-              </p>
-            </div>
+        {/* SECTION 02: Image-Rich Clinical Departments Showcase */}
+        <DepartmentsShowcaseAlt
+          onSelectDepartment={(dept) => setSelectedDepartmentDrawer(dept)}
+          onBookDepartment={(deptName) => handleBookWithContext(deptName)}
+        />
 
-            {/* Asymmetric Bento Top Row */}
-            <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-              <article
-                onClick={() => setSelectedDepartmentDrawer(emergencyIcuDept)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    setSelectedDepartmentDrawer(emergencyIcuDept);
-                  }
-                }}
-                tabIndex={0}
-                role="button"
-                aria-label={`View details for ${emergencyIcuDept.name}`}
-                className="lg:col-span-7 group flex flex-col overflow-hidden rounded-md border border-[#DCE6E6] bg-white hover:border-[#0F5C63] transition-colors cursor-pointer"
-              >
-                <div className="relative aspect-[16/9] overflow-hidden bg-[#E8F3F3]">
-                  <ResilientImage
-                    src={emergencyIcuDept.image || ''}
-                    alt={emergencyIcuDept.imageAlt || emergencyIcuDept.name}
-                    fallbackLabel={emergencyIcuDept.name}
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col justify-between p-6">
-                  <div>
-                    <p className="text-xs text-[#4B6368] tabular-nums">
-                      {emergencyIcuDept.number}. Flagship Unit ·{' '}
-                      {emergencyIcuDept.availability}
-                    </p>
-                    <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-[#0F2429] group-hover:text-[#0F5C63] transition-colors">
-                      {emergencyIcuDept.name}
-                    </h3>
-                    <p className="mt-2.5 text-[15px] leading-relaxed text-[#4B6368] max-w-[60ch]">
-                      {emergencyIcuDept.summary}
-                    </p>
-                  </div>
-                  <div className="mt-5 pt-4 border-t border-[#DCE6E6] flex items-center justify-between text-sm font-medium text-[#0F5C63]">
-                    <span>Inspect ICU &amp; Emergency Capabilities</span>
-                    <ArrowRight
-                      className="h-4 w-4 transition-transform group-hover:translate-x-1"
-                      aria-hidden="true"
-                    />
-                  </div>
-                </div>
-              </article>
+        {/* ABOUT US: Modern Reception Feature + 2x2 Pillars */}
+        <AboutSection />
 
-              <div className="lg:col-span-5 flex flex-col gap-5">
-                {[orthopedicsDept, gynecologyDept].map((dept) => (
-                  <article
-                    key={dept.id}
-                    onClick={() => setSelectedDepartmentDrawer(dept)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        setSelectedDepartmentDrawer(dept);
-                      }
-                    }}
-                    tabIndex={0}
-                    role="button"
-                    aria-label={`View details for ${dept.name}`}
-                    className="group flex-1 flex flex-col justify-between rounded-md border border-[#DCE6E6] bg-white p-6 hover:border-[#0F5C63] transition-colors cursor-pointer"
-                  >
-                    <div>
-                      <p className="text-xs text-[#4B6368] tabular-nums">
-                        {dept.number}. Core Specialty · {dept.availability}
-                      </p>
-                      <h3 className="mt-2 font-display text-xl font-bold tracking-tight text-[#0F2429] group-hover:text-[#0F5C63] transition-colors">
-                        {dept.name}
-                      </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-[#4B6368]">
-                        {dept.summary}
-                      </p>
-                    </div>
-                    <div className="mt-5 pt-4 border-t border-[#DCE6E6] flex items-center justify-between text-sm font-medium text-[#0F5C63]">
-                      <span>View Department Details</span>
-                      <ArrowRight
-                        className="h-4 w-4 transition-transform group-hover:translate-x-1"
-                        aria-hidden="true"
-                      />
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
+        {/* PATIENT JOURNEY: Animated 5-step linear progress above Specialists */}
+        <PatientJourneySection
+          onBookClick={() =>
+            handleBookWithContext(bookingDepartment || 'Orthopedics')
+          }
+        />
 
-            {/* Diagnostics & Ultrasound Feature Row */}
-            <article
-              onClick={() => setSelectedDepartmentDrawer(diagnosticsDept)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  setSelectedDepartmentDrawer(diagnosticsDept);
-                }
-              }}
-              tabIndex={0}
-              role="button"
-              aria-label={`View details for ${diagnosticsDept.name}`}
-              className="mt-5 group grid grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-md border border-[#DCE6E6] bg-white hover:border-[#0F5C63] transition-colors cursor-pointer"
-            >
-              <div className="lg:col-span-5 relative aspect-[4/3] lg:aspect-auto lg:min-h-[250px] bg-[#E8F3F3] overflow-hidden">
-                <ResilientImage
-                  src={diagnosticsDept.image || ''}
-                  alt={diagnosticsDept.imageAlt || diagnosticsDept.name}
-                  fallbackLabel={diagnosticsDept.name}
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                />
-              </div>
-              <div className="lg:col-span-7 flex flex-col justify-between p-6 sm:p-8">
-                <div>
-                  <p className="text-xs text-[#4B6368] tabular-nums">
-                    {diagnosticsDept.number}. Diagnostics ·{' '}
-                    {diagnosticsDept.locationFloor}
-                  </p>
-                  <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-[#0F2429] group-hover:text-[#0F5C63] transition-colors">
-                    {diagnosticsDept.name}
-                  </h3>
-                  <p className="mt-2.5 text-[15px] leading-relaxed text-[#4B6368]">
-                    {diagnosticsDept.summary}
-                  </p>
-                  <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm text-[#0F2429]">
-                    {diagnosticsDept.services.slice(0, 4).map((svc) => (
-                      <div key={svc} className="flex items-start gap-2">
-                        <Check
-                          className="mt-0.5 h-4 w-4 text-[#0F5C63] shrink-0"
-                          aria-hidden="true"
-                        />
-                        <span>{svc}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                <div className="mt-6 flex items-center gap-2 text-sm font-medium text-[#0F5C63]">
-                  <span>View Diagnostics Schedule</span>
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </div>
-              </div>
-            </article>
+        {/* SECTION 03: Specialists Carousel (tab filter & consultant roster removed per request) */}
+        <DoctorsCarousel
+          onBookDoctor={(dept, doc) => handleBookWithContext(dept, doc)}
+        />
 
-            {/* Remaining 6 Departments Compact 3-Column Grid */}
-            <div className="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {secondaryDepartments.map((dept) => (
-                <article
-                  key={dept.id}
-                  onClick={() => setSelectedDepartmentDrawer(dept)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      setSelectedDepartmentDrawer(dept);
-                    }
-                  }}
-                  tabIndex={0}
-                  role="button"
-                  aria-label={`View details for ${dept.name}`}
-                  className="group flex flex-col justify-between rounded-md border border-[#DCE6E6] bg-white p-6 hover:border-[#0F5C63] transition-colors cursor-pointer"
-                >
-                  <div>
-                    <p className="text-xs text-[#4B6368] tabular-nums">
-                      {dept.number} · {dept.availability}
-                    </p>
-                    <h3 className="mt-2 font-display text-lg font-bold tracking-tight text-[#0F2429] group-hover:text-[#0F5C63] transition-colors">
-                      {dept.name}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#4B6368]">
-                      {dept.summary}
-                    </p>
-                  </div>
-                  <div className="mt-4 pt-3 border-t border-[#DCE6E6] flex items-center justify-between text-xs font-medium text-[#0F5C63]">
-                    <span>Services &amp; timings</span>
-                    <ArrowRight
-                      className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
-                      aria-hidden="true"
-                    />
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 03: Specialists Directory & Filterable Roster */}
-        <section
-          id="doctors"
-          data-elementor-section="03 · Specialists Directory · Boxed 1200px · Tabs + Loop Grid"
-          className="w-full bg-white py-20 lg:py-24 border-t border-[#DCE6E6] scroll-mt-[62px]"
-        >
-          <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-              <div>
-                <p className="text-xs font-medium text-[#0F5C63]">
-                  Medical Faculty &amp; OPD Roster
-                </p>
-                <h2 className="mt-2 font-display text-3xl sm:text-[36px] font-bold tracking-tight text-[#0F2429] text-balance leading-[1.15]">
-                  Specialists &amp; Consultants
-                </h2>
-              </div>
-
-              {/* Interactive Specialty Filter Tabs */}
-              <div
-                role="tablist"
-                aria-label="Filter specialists by specialty"
-                className="flex flex-wrap items-center gap-1 rounded-md bg-[#F4F8F8] p-1 border border-[#DCE6E6]"
-              >
-                {SPECIALTY_FILTERS.map((group) => {
-                  const isActive = activeSpecialty === group;
-                  return (
-                    <button
-                      key={group}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      onClick={() => setActiveSpecialty(group)}
-                      className={`rounded px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                        isActive
-                          ? 'bg-[#0F5C63] text-white'
-                          : 'text-[#4B6368] hover:text-[#0F2429]'
-                      }`}
-                    >
-                      {group}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {featuredFiltered.length > 0 && (
-              <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
-                {featuredFiltered.map((doc) => (
-                  <article
-                    key={doc.id}
-                    className="flex flex-col overflow-hidden rounded-md border border-[#DCE6E6] bg-white hover:border-[#0F5C63] transition-colors"
-                  >
-                    <div className="aspect-[4/3] overflow-hidden bg-[#E8F3F3]">
-                      <ResilientImage
-                        src={doc.image || ''}
-                        alt={`Portrait of ${doc.name}, ${doc.role}`}
-                        fallbackLabel={doc.name}
-                        className={`h-full w-full object-cover ${
-                          doc.imagePosition || 'object-top'
-                        }`}
-                      />
-                    </div>
-                    <div className="flex flex-1 flex-col justify-between p-6">
-                      <div>
-                        <p className="text-xs text-[#0F5C63] font-medium">
-                          {doc.departmentLabel} · Sample profile
-                        </p>
-                        <h3 className="mt-1.5 font-display text-lg font-bold text-[#0F2429]">
-                          {doc.name}
-                        </h3>
-                        <p className="mt-0.5 text-sm text-[#4B6368]">
-                          {doc.role}
-                        </p>
-                        <p className="mt-3 text-xs text-[#4B6368]">
-                          {doc.qualifications} · {doc.experience}
-                        </p>
-                        <p className="mt-2 flex items-center gap-1.5 text-xs text-[#0F2429] tabular-nums">
-                          <Clock
-                            className="h-3.5 w-3.5 text-[#0F5C63] shrink-0"
-                            aria-hidden="true"
-                          />
-                          <span>{doc.opdSchedule}</span>
-                        </p>
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={() =>
-                          handleBookWithContext(doc.departmentLabel, doc.name)
-                        }
-                        className="mt-5 w-full rounded-md border border-[#DCE6E6] bg-white px-4 py-2.5 text-sm font-medium text-[#0F2429] hover:border-[#0F5C63] hover:bg-[#E8F3F3]/40 hover:text-[#0F5C63] transition-colors cursor-pointer"
-                      >
-                        Request Consultation
-                      </button>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            )}
-
-            {rosterFiltered.length > 0 && (
-              <div className={featuredFiltered.length > 0 ? 'mt-8' : 'mt-10'}>
-                <div className="mb-3 flex items-baseline justify-between gap-4">
-                  <h3 className="font-display text-sm font-semibold text-[#0F2429]">
-                    Outpatient Consultant Roster
-                  </h3>
-                  <span className="text-xs text-[#4B6368]">
-                    Sample schedules · Confirm at reception
-                  </span>
-                </div>
-                <div className="divide-y divide-[#DCE6E6] rounded-md border border-[#DCE6E6] bg-white">
-                  {rosterFiltered.map((doc) => (
-                    <div
-                      key={doc.id}
-                      className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 hover:bg-[#F4F8F8]/60 transition-colors"
-                    >
-                      <div className="flex items-start gap-4">
-                        <div
-                          aria-hidden="true"
-                          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-[#E8F3F3] font-display text-sm font-bold text-[#0F5C63]"
-                        >
-                          {doc.initials}
-                        </div>
-                        <div>
-                          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                            <h4 className="font-display text-base font-bold text-[#0F2429]">
-                              {doc.name}
-                            </h4>
-                            <span className="text-xs text-[#0F5C63] font-medium">
-                              {doc.departmentLabel}
-                            </span>
-                          </div>
-                          <p className="text-sm text-[#4B6368]">
-                            {doc.role} · {doc.qualifications}
-                          </p>
-                          <p className="mt-1 text-xs text-[#4B6368] tabular-nums">
-                            {doc.opdSchedule} · {doc.languages}
-                          </p>
-                        </div>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          handleBookWithContext(doc.departmentLabel, doc.name)
-                        }
-                        className="inline-flex items-center justify-center rounded-md border border-[#DCE6E6] px-4 py-2 text-xs font-medium text-[#0F2429] whitespace-nowrap shrink-0 hover:border-[#0F5C63] hover:text-[#0F5C63] transition-colors cursor-pointer"
-                      >
-                        Request Slot
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            <p className="mt-6 text-xs text-[#4B6368]">
-              Prototype notice: Doctor names, qualifications, and OPD timings shown above are realistic placeholder entries for layout review and should be replaced with verified hospital faculty details prior to publishing.
-            </p>
-          </div>
-        </section>
-
-        {/* SECTION 04: Patient Reviews & Proof */}
-        <section
-          id="reviews"
-          data-elementor-section="04 · Patient Testimonials · Boxed 1200px · 3-Col Equal Grid"
-          className="w-full bg-[#F4F8F8] py-20 lg:py-24 border-t border-[#DCE6E6] scroll-mt-[62px]"
-        >
-          <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-              <div className="max-w-2xl">
-                <p className="text-xs font-medium text-[#0F5C63]">
-                  Patient &amp; Family Experiences
-                </p>
-                <h2 className="mt-2 font-display text-3xl sm:text-[36px] font-bold tracking-tight text-[#0F2429] text-balance leading-[1.15]">
-                  Calm Communication When It Matters Most
-                </h2>
-              </div>
-              <p className="text-xs text-[#4B6368] max-w-xs md:text-right">
-                Sample testimonials showing card rhythm. Ready to connect to verified Google Reviews in WordPress.
-              </p>
-            </div>
-
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
-              {TESTIMONIALS.map((review) => (
-                <figure
-                  key={review.id}
-                  className="flex flex-col justify-between rounded-md border border-[#DCE6E6] bg-white p-6"
-                >
-                  <blockquote className="text-[15px] leading-[1.65] text-[#0F2429]">
-                    “{review.quote}”
-                  </blockquote>
-                  <figcaption className="mt-6 pt-4 border-t border-[#DCE6E6]">
-                    <p className="font-display text-sm font-semibold text-[#0F2429]">
-                      {review.patientName}
-                    </p>
-                    <p className="mt-0.5 text-xs text-[#4B6368]">
-                      {review.department} · {review.timeframe}
-                    </p>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        </section>
+        {/* SECTION 04: Patient Testimonials Carousel (overlapping avatars + organic corners) */}
+        <TestimonialsCarousel />
 
         {/* SECTION 05: Appointment Request Section */}
         <BookingSection
@@ -725,10 +319,11 @@ export default function App() {
         <section
           id="contact"
           data-elementor-section="06 · 24x7 Emergency Callout Band · Boxed 1200px"
-          className="w-full bg-[#F4F8F8] py-12 lg:py-14 border-t border-[#DCE6E6] scroll-mt-[62px]"
+          className="w-full bg-white py-12 lg:py-14 border-t border-[#DCE6E6] scroll-mt-[62px]"
         >
           <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-            <div className="rounded-[24px] bg-[#0F5C63] px-6 py-8 sm:px-10 sm:py-9 flex flex-col lg:flex-row lg:items-center justify-between gap-6 text-white">
+            <Reveal>
+              <div className="rounded-[24px] bg-[#0F5C63] px-6 py-8 sm:px-10 sm:py-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 text-white shadow-clinical-lg">
               <div className="max-w-xl">
                 <p className="text-xs font-medium text-[#E8F3F3]">
                   24×7 Emergency &amp; Trauma Intake · Open Every Day
@@ -740,22 +335,23 @@ export default function App() {
                   Our emergency desk, ambulance access bay, and ICU clinical team operate around the clock near Jammu Airport on Satwari–R.S. Pura Road.
                 </p>
               </div>
-              <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 shrink-0">
                 <a
                   href={HOSPITAL_INFO.primaryPhoneHref}
-                  className="inline-flex items-center justify-center gap-2 rounded-md bg-white px-5 py-3 text-sm font-semibold text-[#0F2429] whitespace-nowrap shrink-0 hover:bg-[#E8F3F3] transition-colors tabular-nums"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md bg-white px-5 py-3 text-sm font-semibold text-[#0F2429] whitespace-nowrap shrink-0 hover:bg-[#E8F3F3] transition-colors tabular-nums"
                 >
                   <Phone className="h-4 w-4 text-[#B42318]" aria-hidden="true" />
                   <span>{HOSPITAL_INFO.primaryPhone}</span>
                 </a>
                 <a
                   href={HOSPITAL_INFO.landlinePhoneHref}
-                  className="inline-flex items-center justify-center rounded-md border border-white/35 px-5 py-3 text-sm font-medium text-white whitespace-nowrap shrink-0 hover:bg-white/10 transition-colors tabular-nums"
+                  className="inline-flex min-h-[46px] items-center justify-center rounded-md border border-white/35 px-5 py-3 text-sm font-medium text-white whitespace-nowrap shrink-0 hover:bg-white/10 transition-colors tabular-nums"
                 >
                   {HOSPITAL_INFO.landlinePhone}
                 </a>
               </div>
-            </div>
+              </div>
+            </Reveal>
           </div>
         </section>
       </main>
@@ -783,21 +379,10 @@ export default function App() {
           />
           <div className="min-w-0">
             <p className="font-semibold text-[#0F2429] text-xs">
-              WordPress Subpage: {plannedPageToast}
+              {plannedPageToast}
             </p>
             <p className="text-xs text-[#4B6368] mt-0.5">
-              Mapped in the 25+ page Elementor Pro mega menu blueprint. Open{' '}
-              <button
-                type="button"
-                onClick={() => {
-                  setPlannedPageToast(null);
-                  setIsSpecOpen(true);
-                }}
-                className="font-medium text-[#0F5C63] underline underline-offset-2 cursor-pointer"
-              >
-                Elementor Spec
-              </button>{' '}
-              for structure notes.
+              This page will be published with full hospital details when the site goes live.
             </p>
           </div>
           <button

@@ -147,9 +147,6 @@ export default function Navbar({
               <Mail className="h-3.5 w-3.5 text-[#AEE2E5]" aria-hidden="true" />
               <span>{HOSPITAL_INFO.email}</span>
             </a>
-            <span className="inline-flex items-center rounded-md bg-white/15 px-3 py-1.5 text-[11px] font-semibold text-white whitespace-nowrap">
-              Open 24×7
-            </span>
           </div>
 
           {/* Mobile/Tablet compact contact line */}
@@ -161,8 +158,8 @@ export default function Navbar({
               <Phone className="h-3.5 w-3.5 text-[#AEE2E5]" aria-hidden="true" />
               <span>{HOSPITAL_INFO.primaryPhone}</span>
             </a>
-            <span className="text-[11px] font-medium text-[#E8F3F3]">
-              Open 24 Hours · Mon–Sun
+            <span className="text-[11px] font-medium text-[#D6EAEB]">
+              Karan Bagh, Airport Road
             </span>
           </div>
         </div>
@@ -234,7 +231,7 @@ export default function Navbar({
             href="#top"
             className="lg:hidden font-display text-sm font-bold text-[#0F2429] whitespace-nowrap shrink-0"
           >
-            Menu · 28 Pages
+            National Hospital
           </a>
 
           {/* Right Action CTAs */}
@@ -363,7 +360,7 @@ export default function Navbar({
 
               <div className="mt-6 pt-3.5 border-t border-[#DCE6E6] flex items-center justify-between text-xs text-[#4B6368]">
                 <span>
-                  25+ page WordPress sitemap blueprint · Elementor Pro Mega Menu ready
+                  National Hospital Jammu · Karan Bagh, Airport Road
                 </span>
                 <button
                   type="button"
@@ -428,7 +425,7 @@ export default function Navbar({
                                   <a
                                     href={link.href}
                                     onClick={(e) => handleMegaLinkClick(e, link)}
-                                    className="block py-1 text-sm text-[#4B6368] hover:text-[#0F2429]"
+                                    className="flex min-h-[40px] items-center py-1.5 text-sm text-[#4B6368] hover:text-[#0F5C63]"
                                   >
                                     {link.label}
                                   </a>

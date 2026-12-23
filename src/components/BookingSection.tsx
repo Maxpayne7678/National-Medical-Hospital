@@ -6,6 +6,7 @@ import {
   HOSPITAL_INFO,
   SPECIALISTS,
 } from '../data/hospitalData';
+import Reveal from './Reveal';
 
 interface BookingSectionProps {
   selectedDepartment: string;
@@ -155,19 +156,20 @@ export default function BookingSection({
     <section
       id="book-appointment"
       data-elementor-section="05 · Appointment Request · Boxed 1200px · Row 42/58"
-      className="w-full bg-white py-20 lg:py-24 border-t border-[#DCE6E6] scroll-mt-[72px]"
+      className="w-full bg-[#F4F8F8] bg-clinical-dots py-16 sm:py-20 lg:py-24 border-t border-[#DCE6E6] scroll-mt-[72px]"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Column: Direct Appointment Info */}
           <div className="lg:col-span-5 space-y-6">
             <div>
-              <p className="text-xs font-medium text-[#0F5C63]">
-                Outpatient Consultations
-              </p>
-              <h2 className="mt-2 font-display text-3xl sm:text-[34px] font-bold tracking-tight text-[#0F2429] text-balance leading-[1.15]">
+              <h2 className="font-display text-[28px] sm:text-[36px] font-bold tracking-tight text-[#0F2429] text-balance leading-[1.15]">
                 Request an Appointment
               </h2>
+              <span
+                aria-hidden="true"
+                className="mt-3 block h-[3px] w-11 rounded-full bg-[#0F5C63]"
+              />
               <p className="mt-4 text-[15px] leading-relaxed text-[#4B6368]">
                 Submit your preferred department and time window. Our reception desk confirms your consultation slot by phone.
               </p>
@@ -272,7 +274,7 @@ export default function BookingSection({
           </div>
 
           {/* Right Column: Validated Booking Form */}
-          <div className="lg:col-span-7 rounded-md border border-[#DCE6E6] bg-[#F4F8F8] p-6 sm:p-8">
+          <Reveal delayMs={80} className="lg:col-span-7 rounded-xl border border-[#DCE6E6] bg-white p-5 sm:p-8 shadow-clinical-md">
             {latestConfirmation ? (
               <div className="space-y-6 py-4">
                 <div className="flex items-start gap-3">
@@ -284,7 +286,7 @@ export default function BookingSection({
                       Request Received
                     </h3>
                     <p className="mt-1 text-sm text-[#4B6368]">
-                      Prototype confirmation saved locally. In WordPress, this triggers an email via Elementor Pro Form.
+                      Thank you. This preview saves your request in your browser—for a real booking, please call our reception desk.
                     </p>
                   </div>
                 </div>
@@ -354,7 +356,7 @@ export default function BookingSection({
                     Appointment Details
                   </h3>
                   <span className="text-xs text-[#4B6368]">
-                    Demo form · Elementor Pro ready
+                    Our desk calls to confirm
                   </span>
                 </div>
 
@@ -573,7 +575,7 @@ export default function BookingSection({
                 </div>
               </div>
             )}
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
